@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الشعر العربي عبر العصور | من الجاهلية إلى النبطي</title>
+    
+    <!-- خط الأميري للشعر والعناوين وخط القاهرة للنصوص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['"Amiri"', 'serif'],
+                        'cairo': ['"Cairo"', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#fdfaf3',
+                            100: '#f8f1e1',
+                            200: '#efe1c1',
+                            300: '#e2ca98',
+                            400: '#d1ac6b',
+                            800: '#5a4326',
+                            900: '#3c2c18',
+                            950: '#21170b',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#b8860b',
+                            600: '#996515',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-image: radial-gradient(rgba(184, 134, 11, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .font-poetry {
+            font-family: 'Amiri', serif;
+            line-height: 2.1;
+        }
+        /* زخرفة عربية بسيطة للحدود */
+        .arabesque-border {
+            border: 1px solid rgba(184, 134, 11, 0.35);
+            box-shadow: 0 4px 20px -2px rgba(60, 44, 24, 0.08);
+        }
+        .dark .arabesque-border {
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+        }
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8860b;
+            border-radius: 4px;
+        }
+        .verse-divider::before, .verse-divider::after {
+            content: "✦";
+            color: #b8860b;
+            margin: 0 12px;
+            font-size: 0.9rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-parchment-50 text-parchment-950 dark:bg-[#14100a] dark:text-parchment-100 transition-colors duration-300 selection:bg-gold-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-50 bg-parchment-100/90 dark:bg-[#1b150e]/90 backdrop-blur-md border-b border-gold-500/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- الشعار -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <span class="font-amiri font-bold text-xl">ض</span>
+                    </div>
+                    <span class="font-amiri font-bold text-xl sm:text-2xl text-parchment-900 dark:text-gold-400">موسوعة الشعر العربي</span>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+                    <a href="#origins" class="hover:text-gold-600 dark:hover:text-gold-400 transition">النشأة</a>
+                    <a href="#buhur" class="hover:text-gold-600 dark:hover:text-gold-400 transition">البحور الـ 16</a>
+                    <a href="#muallaqat" class="hover:text-gold-600 dark:hover:text-gold-400 transition">المعلقات السبع</a>
+                    <a href="#umayyad" class="hover:text-gold-600 dark:hover:text-gold-400 transition">الأموي</a>
+                    <a href="#abbasid" class="hover:text-gold-600 dark:hover:text-gold-400 transition">العباسي</a>
+                    <a href="#nabati" class="hover:text-gold-600 dark:hover:text-gold-400 transition">النبطي</a>
+                    <a href="#quiz" class="hover:text-gold-600 dark:hover:text-gold-400 transition">اختبر معلوماتك</a>
+                </nav>
+
+                <!-- أزرار التحكم (بحث سريع + الوضع الليلي + قائمة الهاتف) -->
+                <div class="flex items-center gap-2">
+                    <button id="themeToggle" aria-label="تبديل الوضع الليلي" class="p-2 rounded-xl bg-parchment-200/70 dark:bg-parchment-800/50 hover:bg-gold-500/20 text-parchment-900 dark:text-gold-400 transition">
+                        <!-- أيقونة القمر -->
+                        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <!-- أيقونة الشمس -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="القائمة" class="lg:hidden p-2 rounded-xl bg-parchment-200/70 dark:bg-parchment-800/50 text-parchment-900 dark:text-gold-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- قائمة الهاتف المنسدلة -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-parchment-100 dark:bg-[#1b150e] border-b border-gold-500/20 px-4 py-3 space-y-2 text-sm font-semibold">
+            <a href="#origins" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">بداية الشعر ونشأته</a>
+            <a href="#buhur" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">بحور الشعر الـ 16</a>
+            <a href="#muallaqat" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">المعلقات السبع</a>
+            <a href="#umayyad" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">الشعر الأموي</a>
+            <a href="#abbasid" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">الشعر العباسي</a>
+            <a href="#nabati" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">الشعر النبطي</a>
+            <a href="#quiz" class="block py-2 hover:text-gold-600 dark:hover:text-gold-400">اختبر معلوماتك</a>
+        </div>
+    </header>
+
+    <!-- 1. الواجهة الرئيسية (Hero Section) -->
+    <section id="hero" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+        <div class="absolute inset-0 bg-gradient-to-b from-parchment-200/60 via-transparent to-transparent dark:from-gold-600/10 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-600 dark:text-gold-400 text-xs sm:text-sm font-bold mb-6">
+                <span>✦</span> ديوان العرب وذاكرة الأمة <span>✦</span>
+            </div>
+            
+            <h1 class="font-amiri text-4xl sm:text-5xl lg:text-7xl font-bold text-parchment-950 dark:text-parchment-50 leading-tight mb-6">
+                موسوعة الشعر العربي:<br>
+                <span class="text-gold-600 dark:text-gold-400">من الجاهلية إلى النبطي</span>
+            </h1>
+
+            <!-- بيت شعر كلاسيكي كاقتباس -->
+            <div class="max-w-2xl mx-auto my-8 p-6 rounded-2xl bg-parchment-100/80 dark:bg-parchment-900/40 arabesque-border">
+                <p class="font-poetry text-xl sm:text-2xl md:text-3xl text-parchment-900 dark:text-gold-300 font-bold">
+                    وَمَا الشِّعْرُ إِلَّا خَاطِرٌ عَبَّرَتْ بِهِ &nbsp;&nbsp; لِسَانُ البَيَانِ عَنْ فُؤَادِ المُكَلَّمِ
+                </p>
+                <p class="mt-2 text-xs sm:text-sm text-parchment-800/80 dark:text-parchment-300/80">— من روائع التراث الشعري العربي</p>
+            </div>
+
+            <!-- شريط البحث الفوري (Live Search) -->
+            <div class="max-w-xl mx-auto mt-8 mb-8 relative">
+                <div class="relative flex items-center">
+                    <svg class="w-5 h-5 text-gold-600 dark:text-gold-400 absolute right-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="globalSearch" placeholder="ابحث عن شاعر، بحر شعري، معلقة، أو مصطلح..." 
+                        class="w-full pr-12 pl-4 py-3.5 rounded-2xl bg-white dark:bg-[#1e1811] border-2 border-gold-500/30 focus:border-gold-500 focus:outline-none shadow-md text-parchment-950 dark:text-parchment-100 placeholder-parchment-800/50 dark:placeholder-parchment-300/40 text-sm sm:text-base transition">
+                </div>
+                <p id="searchStatus" class="text-xs text-gold-600 dark:text-gold-400 mt-2 hidden"></p>
+            </div>
+
+            <!-- أزرار تنقل سريعة -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="#buhur" class="px-6 py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-white font-bold shadow-lg hover:shadow-gold-500/30 hover:-translate-y-0.5 transition">استكشف البحور الـ 16</a>
+                <a href="#muallaqat" class="px-6 py-3 rounded-xl bg-parchment-200 dark:bg-parchment-800/60 text-parchment-900 dark:text-parchment-100 font-bold border border-gold-500/30 hover:bg-gold-500/10 hover:-translate-y-0.5 transition">المعلقات السبع</a>
+                <a href="#nabati" class="px-6 py-3 rounded-xl bg-parchment-200 dark:bg-parchment-800/60 text-parchment-900 dark:text-parchment-100 font-bold border border-gold-500/30 hover:bg-gold-500/10 hover:-translate-y-0.5 transition">الشعر النبطي</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-20">
+
+        <!-- 2. بداية الشعر العربي ونشأته -->
+        <section id="origins" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل الأول</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">بداية الشعر العربي ونشأته</h2>
+                <div class="verse-divider mt-2"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-amiri text-2xl font-bold mb-4">١</div>
+                    <h3 class="font-amiri text-2xl font-bold mb-2 text-parchment-900 dark:text-gold-300">من الحداء إلى القصيدة</h3>
+                    <p class="text-sm leading-relaxed text-parchment-800 dark:text-parchment-200">
+                        بدأ الشعر العربي في البادية بالـ <strong>«حداء»</strong> (الغناء للإبل لتسير بنشاط على إيقاع خطواتها)، ثم تطور إلى السجع فالرجز، حتى استقام على أوزان القصيدة العربية المكتملة ذات الشطرين والقافية الواحدة قبل الإسلام بنحو قرنين.
+                    </p>
+                </div>
+                <div class="searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-amiri text-2xl font-bold mb-4">٢</div>
+                    <h3 class="font-amiri text-2xl font-bold mb-2 text-parchment-900 dark:text-gold-300">«ديوان العرب»</h3>
+                    <p class="text-sm leading-relaxed text-parchment-800 dark:text-parchment-200">
+                        لم يكن الشعر مجرد تسلية، بل كان سجل العرب التاريخي وأداة إعلامهم؛ حفظ أنسابهم، ومفاخرهم، وحروبهم، وحكمتهم، وقيم الكرم والشجاعة وإغاثة الملهوف. وكان ظهور شاعر في قبيلة مناسبةً كبرى للاحتفال والفخر.
+                    </p>
+                </div>
+                <div class="searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-amiri text-2xl font-bold mb-4">٣</div>
+                    <h3 class="font-amiri text-2xl font-bold mb-2 text-parchment-900 dark:text-gold-300">الأسواق الأدبية</h3>
+                    <p class="text-sm leading-relaxed text-parchment-800 dark:text-parchment-200">
+                        كانت أسواق مثل <strong>سوق عكاظ</strong> و<strong>مجنة</strong> و<strong>ذو المجاز</strong> منتديات أدبية كبرى يتبارى فيها الشعراء أمام نقاد محكمين (مثل النابغة الذبياني الذي كانت تُضرب له قبة حمراء في عكاظ).
+                    </p>
+                </div>
+            </div>
+
+            <!-- الخط الزمني التفاعلي للعصور الشعرية -->
+            <div class="bg-parchment-100/60 dark:bg-[#1a140d] p-6 sm:p-8 rounded-3xl arabesque-border">
+                <h3 class="font-amiri text-2xl font-bold text-center mb-6 text-parchment-900 dark:text-gold-400">الخط الزمني للعصور الشعرية</h3>
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" id="timelineTabs">
+                    <!-- يتم توليد الأزرار عبر JS -->
+                </div>
+                <div id="timelineContent" class="bg-white/70 dark:bg-parchment-950/60 p-6 rounded-2xl border border-gold-500/20 text-center max-w-3xl mx-auto animate-fade-in">
+                    <!-- محتوى العصر المختار -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. بحور الشعر العربي (علم العروض) -->
+        <section id="buhur" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل الثاني</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">بحور الشعر العربي (علم العروض)</h2>
+                <div class="verse-divider mt-2"></div>
+                <p class="max-w-3xl mx-auto mt-4 text-sm sm:text-base text-parchment-800 dark:text-parchment-200 leading-relaxed">
+                    أسس العالم اللغوي <strong>الخليل بن أحمد الفراهيدي</strong> علم العروض لضبط أوزان الشعر العربي، فحصرها في <strong>15 بحراً</strong>، ثم استدرك تلميذه <strong>الأخفش الأوسط</strong> بحراً سادس عشر سُمّي بـ <strong>«المتدارك»</strong> (أو الخبب). انقر على أي بحر لعرض تفعيلاته ومفتاحه الموسيقي.
+                </p>
+            </div>
+
+            <!-- تصفية البحور -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                <button data-filter="all" class="bahr-filter active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-600 text-white shadow transition">الكل (16)</button>
+                <button data-filter="صافي" class="bahr-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment-200 dark:bg-parchment-800/60 hover:bg-gold-500/20 transition">البحور الصافية (تفعيلة مكررة)</button>
+                <button data-filter="مختلط" class="bahr-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment-200 dark:bg-parchment-800/60 hover:bg-gold-500/20 transition">البحور المختلطة (تفعيلتان)</button>
+                <button data-filter="الأخفش" class="bahr-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment-200 dark:bg-parchment-800/60 hover:bg-gold-500/20 transition">استدراك الأخفش</button>
+            </div>
+
+            <!-- شبكة البحور الـ 16 -->
+            <div id="buhurGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. المعلقات السبع -->
+        <section id="muallaqat" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل الثالث</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">المعلقات السبع</h2>
+                <div class="verse-divider mt-2"></div>
+                <p class="max-w-3xl mx-auto mt-4 text-sm sm:text-base text-parchment-800 dark:text-parchment-200 leading-relaxed">
+                    هي أشهر سبع قصائد طويلة في العصر الجاهلي، قيل إنها سُمّيت <strong>«المعلقات»</strong> لأنها كُتبت بماء الذهب وعُلِّقت على أستار الكعبة، وقيل لأنها تعلق في الأذهان لروعتها وجمالها، أو تشبيهاً لها بـ «العلق» (العقد النفيس).
+                </p>
+            </div>
+
+            <div id="muallaqatGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5. الشعر في العصر الأموي -->
+        <section id="umayyad" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل الرابع</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">الشعر في العصر الأموي (41هـ - 132هـ)</h2>
+                <div class="verse-divider mt-2"></div>
+                <p class="max-w-3xl mx-auto mt-4 text-sm sm:text-base text-parchment-800 dark:text-parchment-200 leading-relaxed">
+                    شهد العصر الأموي ازدهار أغراض جديدة نتيجة التحولات السياسية والاجتماعية، من أبرزها: <strong>النقائض</strong> (مناظرات شعرية في الفخر والهجاء)، و<strong>الغزل العذري</strong> (العفيف الصادق)، و<strong>الغزل الصريح</strong> (الحضري)، والشعر السياسي، والمديح.
+                </p>
+            </div>
+
+            <div id="umayyadGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 6. الشعر في العصر العباسي -->
+        <section id="abbasid" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل الخامس</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">الشعر في العصر العباسي (132هـ - 656هـ)</h2>
+                <div class="verse-divider mt-2"></div>
+                <p class="max-w-3xl mx-auto mt-4 text-sm sm:text-base text-parchment-800 dark:text-parchment-200 leading-relaxed">
+                    يُعد العصر العباسي <strong>العصر الذهبي للشعر العربي</strong>؛ حيث امتزجت الثقافات، واتسعت مجالات الخيال، وتجددت الألفاظ والمعاني، وبرزت فنون «البديع» والحكمة والفلسفة والوصف الدقيق.
+                </p>
+            </div>
+
+            <div id="abbasidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 7. الشعر النبطي -->
+        <section id="nabati" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 dark:text-gold-400 text-sm font-bold tracking-wide">الفصل السادس</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">الشعر النبطي</h2>
+                <div class="verse-divider mt-2"></div>
+                <p class="max-w-3xl mx-auto mt-4 text-sm sm:text-base text-parchment-800 dark:text-parchment-200 leading-relaxed">
+                    هو الشعر العربي الموزون والمقفى المنظوم بلهجات الجزيرة العربية والبادية، ويُعد امتداداً حياً وطبيعياً للشعر العربي الفصيح في أغراضه وموسيقاه ومضامينه الأصيلة.
+                </p>
+            </div>
+
+            <!-- مقارنة وبحور الشعر النبطي -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border">
+                    <h3 class="font-amiri text-2xl font-bold text-gold-600 dark:text-gold-400 mb-3">الفرق بين الفصيح والنبطي</h3>
+                    <ul class="space-y-2.5 text-sm text-parchment-800 dark:text-parchment-200 list-disc list-inside leading-relaxed">
+                        <li><strong>اللغة:</strong> الفصيح يلتزم بقواعد الإعراب واللغة العربية الفصحى، بينما النبطي يُنظم بلهجات البادية والجزيرة العربية الدارجة.</li>
+                        <li><strong>الوحدة والوزن:</strong> كلاهما يعتمد على البيت ذي الشطرين (الصدر والعجز)، والوزن الموسيقي، والقافية.</li>
+                        <li><strong>الأغراض:</strong> يشتركان في الفخر، الحماسة، الحكمة، الغزل، الوصف، والرثاء، مع ارتباط النبطي الوثيق بتفاصيل حياة الصحراء والترحال والكرم.</li>
+                    </ul>
+                </div>
+
+                <div class="searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border">
+                    <h3 class="font-amiri text-2xl font-bold text-gold-600 dark:text-gold-400 mb-3">أشهر بحور وألحان الشعر النبطي</h3>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">المسحوب</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">الهجيني</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">الصخري</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">الشيباني</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">الحداء</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">المنكوس</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/15 text-parchment-900 dark:text-gold-300 text-xs sm:text-sm font-bold">السامري</span>
+                    </div>
+                    <p class="text-xs text-parchment-800/80 dark:text-parchment-300/80 mt-4 leading-relaxed">
+                        أغلب بحور النبطي تقابل بحوراً فصيحة في أصلها الإيقاعي؛ فالهجيني يشبه البسيط والمقتضب، والمنكوس يوافق الطويل، والمسحوب يتناغم مع السريع.
+                    </p>
+                </div>
+            </div>
+
+            <!-- رواد الشعر النبطي -->
+            <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-center mb-6 text-parchment-900 dark:text-gold-300">أبرز رواد الشعر النبطي</h3>
+            <div id="nabatiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 8. اختبار تفاعلي قصير (Quiz) -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="max-w-3xl mx-auto bg-parchment-100/90 dark:bg-[#1e1811] p-6 sm:p-10 rounded-3xl arabesque-border shadow-xl">
+                <div class="text-center mb-8">
+                    <span class="text-gold-600 dark:text-gold-400 text-sm font-bold">تحدَّ نفسك</span>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1 text-parchment-950 dark:text-parchment-50">اختبار معلوماتك الشعرية</h2>
+                    <p class="text-sm text-parchment-800 dark:text-parchment-300 mt-2">5 أسئلة سريعة حول المعلقات وبحور الشعر والعصور الأدبية</p>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- يتم توليد الأسئلة عبر JS -->
+                </div>
+                <div id="quizResult" class="hidden text-center py-6 animate-fade-in">
+                    <!-- نتيجة الاختبار -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="border-t border-gold-500/20 bg-parchment-100 dark:bg-[#120e09] py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-amiri text-2xl text-gold-600 dark:text-gold-400 mb-2">موسوعة الشعر العربي عبر العصور</p>
+            <p class="text-xs sm:text-sm text-parchment-800/80 dark:text-parchment-300/70">صُمِّم للاحتفاء بجمال الكلمة العربية وتراثها الخالد من الجاهلية إلى الشعر النبطي.</p>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button id="scrollTopBtn" aria-label="العودة للأعلى" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full bg-gold-600 text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-gold-500 hover:-translate-y-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- نافذة منبثقة (Modal) لعرض تفاصيل البحور أو المعلقات -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-parchment-50 dark:bg-[#1b150e] w-full max-w-lg rounded-3xl p-6 sm:p-8 arabesque-border relative animate-fade-in max-h-[90vh] overflow-y-auto">
+            <button id="closeModalBtn" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-parchment-200 dark:bg-parchment-800 flex items-center justify-center text-parchment-900 dark:text-parchment-100 hover:bg-gold-500 hover:text-white transition">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. البيانات الموسوعية
+        // ==========================================
+
+        const timelineData = [
+            { id: 'jahili', title: 'العصر الجاهلي', period: 'قبل الإسلام بنحو 150 عاماً', desc: 'مرحلة نضج القصيدة العربية ووضع أسسها، وازدهرت فيه المعلقات السبع والأسواق الأدبية كسوق عكاظ. أبرز شعرائه: امرؤ القيس، عنترة، زهير، وطرفة.' },
+            { id: 'islamic', title: 'صدر الإسلام', period: '1هـ - 40هـ', desc: 'تأثر الشعر بالقرآن الكريم والقيم الإسلامية الجديدة، فتهذبت ألفاظه وتراجعت العصبية القبلية والهجاء الفاحش، وبرز شعر الفتوحات والدفاع عن الدعوة (مثل حسان بن ثابت).' },
+            { id: 'umayyad', title: 'العصر الأموي', period: '41هـ - 132هـ', desc: 'عادت فيه العصبية القبلية بشكل فني في «النقائض» بين جرير والفرزدق والأخطل، وازدهر الغزل العذري في البادية والغزل الصريح في الحواضر.' },
+            { id: 'abbasid', title: 'العصر العباسي', period: '132هـ - 656هـ', desc: 'العصر الذهبي للأدب والعلم العربي؛ ظهرت فيه تيارات التجديد والبديع، وتعددت الأغراض من الحكمة والفلسفة إلى الوصف والخمر، وتألق المتنبي وأبو تمام والمعري.' },
+            { id: 'modern', title: 'الحديث والنبطي', period: 'من القرن 13هـ حتى اليوم', desc: 'استمرار الشعر الفصيح بأشكاله العمودية والتفعيلة (مدرسة الإحياء والمهجر)، بالتوازي مع ازدهار الشعر النبطي بوصفه مرآة حية لثقافة وتراث الجزيرة العربية.' }
+        ];
+
+        const buhurData = [
+            { name: 'الطويل', type: 'مختلط', founder: 'الخليل', tafaiel: 'فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِيلُنْ (في كل شطر)', key: 'طَوِيلٌ لَهُ دُونَ البُحُورِ فَضَائِلُ .. فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِلُ', mood: 'فخم ومهيب، يصلح للمعلقات والفخر والحكمة.' },
+            { name: 'المديد', type: 'مختلط', founder: 'الخليل', tafaiel: 'فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُنْ (مجزوء غالباً)', key: 'لِمَدِيدِ الشِّعْرِ عِنْدِي صِفَاتُ .. فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُ', mood: 'رقيق وممتد، يناسب الرثاء والشكوى.' },
+            { name: 'البسيط', type: 'مختلط', founder: 'الخليل', tafaiel: 'مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَاعِلُنْ', key: 'إِنَّ البَسِيطَ لَدَيْهِ يُبْسَطُ الأَمَلُ .. مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَعِلُ', mood: 'واسع وجزل، من أكثر البحور استخداماً في المديح والفخر.' },
+            { name: 'الوافر', type: 'صافي', founder: 'الخليل', tafaiel: 'مُفَاعَلَتُنْ مُفَاعَلَتُنْ فَعُولُنْ', key: 'بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ .. مُفَاعَلَتُنْ مُفَاعَلَتُنْ فَعُولُ', mood: 'غنائي وعذب، يتدفق بسهولة في الفخر والحماسة والغزل.' },
+            { name: 'الكامل', type: 'صافي', founder: 'الخليل', tafaiel: 'مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُنْ', key: 'كَمُلَ الجَمَالُ مِنَ البُحُورِ الكَامِلُ .. مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُ', mood: 'متنوع الإيقاع وقوي الجرس، يناسب كل الأغراض الشعرية.' },
+            { name: 'الهزج', type: 'صافي', founder: 'الخليل', tafaiel: 'مَفَاعِيلُنْ مَفَاعِيلُنْ', key: 'عَلَى الأَهْزَاجِ تَسْهِيلُ .. مَفَاعِيلُنْ مَفَاعِيلُ', mood: 'خفيف وراقص، قريب من الأهازيج والغناء.' },
+            { name: 'الرجز', type: 'صافي', founder: 'الخليل', tafaiel: 'مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ', key: 'فِي أَبْحُرِ الأَرْجَازِ بَحْرٌ يَسْهُلُ .. مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُ', mood: 'مرن وسهل، سُمي «حمار الشعراء» لسهولته، واشتهر به الشعر التعليمي.' },
+            { name: 'الرمل', type: 'صافي', founder: 'الخليل', tafaiel: 'فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُنْ', key: 'رَمَلُ الأَبْحُرِ تَرْوِيهِ الثِّقَاتُ .. فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُ', mood: 'عاطفي وشجي، يناسب الحنين والغزل والموشحات.' },
+            { name: 'السريع', type: 'مختلط', founder: 'الخليل', tafaiel: 'مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُنْ', key: 'بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ .. مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُ', mood: 'خاطف وحاسم، يلائم الحكمة والقصص القصيرة.' },
+            { name: 'المنسرح', type: 'مختلط', founder: 'الخليل', tafaiel: 'مُسْتَفْعِلُنْ مَفْعُولَاتُ مُسْتَفْعِلُنْ', key: 'مُنْسَرِحٌ فِيهِ يُضْرَبُ المَثَلُ .. مُسْتَفْعِلُنْ مَفْعُولَاتُ مُسْتَفْعِلُ', mood: 'قوي لكنه قليل الاستعمال نسبياً لصعوبة إيقاعه.' },
+            { name: 'الخفيف', type: 'مختلط', founder: 'الخليل', tafaiel: 'فَاعِلَاتُنْ مُسْتَفْعِلُنْ فَاعِلَاتُنْ', key: 'يَا خَفِيفاً خَفَّتْ بِهِ الحَرَكَاتُ .. فَاعِلَاتُنْ مُسْتَفْعِلُنْ فَاعِلَاتُ', mood: 'لطيف وموسيقى هادئة، يُحبّذ في الغزل والتأمل والعتاب.' },
+            { name: 'المضارع', type: 'مختلط', founder: 'الخليل', tafaiel: 'مَفَاعِيلُنْ فَاعِلَاتُنْ', key: 'تُعَدُّ المُضَارِعَاتُ .. مَفَاعِيلُنْ فَاعِلَاتُ', mood: 'نادر الاستخدام جداً في الشعر العربي القديم.' },
+            { name: 'المقتضب', type: 'مختلط', founder: 'الخليل', tafaiel: 'مَفْعُولَاتُ مُسْتَفْعِلُنْ', key: 'اقْتَضِبْ كَمَا سَأَلُوا .. مَفْعُولَاتُ مُسْتَفْعِلُ', mood: 'إيقاع متقطع وقليل الورود في الدواوين.' },
+            { name: 'المجتث', type: 'مختلط', founder: 'الخليل', tafaiel: 'مُسْتَفْعِلُنْ فَاعِلَاتُنْ', key: 'أَنْ جُثَّتِ الحَرَكَاتُ .. مُسْتَفْعِلُنْ فَاعِلَاتُ', mood: 'خفيف وسلس، شاع في الشعر العباسي والأندلسي.' },
+            { name: 'المتقارب', type: 'صافي', founder: 'الخليل', tafaiel: 'فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُنْ', key: 'عَنِ المُتَقَارَبِ قَالَ الخَلِيلُ .. فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُ', mood: 'إيقاع حماسي متقارب الخطوات، يشبه قرع الطبول.' },
+            { name: 'المتدارك', type: 'صافي', founder: 'الأخفش', tafaiel: 'فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ', key: 'حَرَكَاتُ المُحْدَثِ تَنْتَقِلُ .. فَعِلُنْ فَعِلُنْ فَعِلُنْ فَعِلُ', mood: 'يُسمى أيضاً الخبب أو المحدث؛ إيقاعه كجري الخيل وهو محبوب في الشعر الحديث.' }
+        ];
+
+        const muallaqatData = [
+            { num: '١', poet: 'امرؤ القيس', verse: 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ', topic: 'الوقوف على الأطلال، الغزل، وصف الفرس والليل والمطر.', bio: 'أمير الشعراء في العصر الجاهلي، ويُلقب بـ «الملك الضليل». كان أول من استوقف الصحب وبكى الديار.' },
+            { num: '٢', poet: 'طرفة بن العبد', verse: 'لِخَوْلَةَ أَطْلَالٌ بِبُرْقَةِ ثَهْمَدِ', topic: 'الغزل، وصف الناقة، الفخر، وتأملات فلسفية في الموت والحياة.', bio: 'أصغر أصحاب المعلقات سناً، لُقّب بـ «الغلام القتيل» لوفاته في سن السادسة والعشرين.' },
+            { num: '٣', poet: 'زهير بن أبي سلمى', verse: 'أَمِنْ أُمِّ أَوْفَى دِمْنَةٌ لَمْ تَكَلَّمِ', topic: 'مدح الساعين للصلح (هرم بن سنان والحارث بن عوف) والحكمة وذم الحرب.', bio: 'حكيم شعراء الجاهلية، وصاحب «الحوليات» لأنه كان ينقح قصيدته عاماً كاملاً.' },
+            { num: '٤', poet: 'لبيد بن ربيعة', verse: 'عَفَتِ الدِّيَارُ مَحَلُّهَا فَمُقَامُهَا', topic: 'الوقوف على الأطلال، وصف الصحراء، الفخر بقبيلته وكرمها.', bio: 'شاعر مخضرم أدرك الإسلام وحسُن إسلامه، وتوقف عن قول الشعر اكتفاءً ببلاغة القرآن.' },
+            { num: '٥', poet: 'عمرو بن كلثوم', verse: 'أَلَا هُبِّي بِصَحْنِكِ فَاصْبَحِينَا', topic: 'الفخر القبلي الجارف بتغلب، والوعيد والتهديد لعمرو بن هند.', bio: 'فارس وسيد قبيلة تغلب، قيل في معلقته: "ألهت بني تغلب عن كل مكرمة".' },
+            { num: '٦', poet: 'عنترة بن شداد', verse: 'هَلْ غَادَرَ الشُّعَرَاءُ مِنْ مُتَرَدِّمِ', topic: 'الفخر بالفروسية والشجاعة، وحبه العفيف لابنة عمه عبلة.', bio: 'أحد أشهر فرسان العرب وشعرائهم، تغنى بحريته وشجاعته وانتصر على قسوة مجتمعه.' },
+            { num: '٧', poet: 'الحارث بن حلزة', verse: 'آذَنَتْنَا بِبَيْنِهَا أَسْمَاءُ', topic: 'الدفاع عن قبيلته بكر بن وائل أمام الملك عمرو بن هند.', bio: 'ارتجل معلقته وهو شيخ كبير متكئ على قوسه، فأعجب به الملك وأقر له الحجة.' }
+        ];
+
+        const umayyadData = [
+            { name: 'الفرزدق', tag: 'النقائض والفخر', desc: 'شاعر مضر الأكبر، عُرف بجزالة اللفظ وفخامة الأسلوب ومناظراته الشهيرة مع جرير.' },
+            { name: 'جرير', tag: 'النقائض والهجاء', desc: 'عُرف بعذوبة الألفاظ ورقتها وحدة هجائه، وهو أرق شعراء النقائض الثلاثة وأقدرهم على الغزل.' },
+            { name: 'الأخطل', tag: 'المديح والنقائض', desc: 'شاعر البلاط الأموي، امتاز بدقة التصوير وجودة السبك والجمع بين المديح والهجاء.' },
+            { name: 'عمر بن أبي ربيعة', tag: 'الغزل الصريح', desc: 'زعيم مدرسة الغزل الحضري في مكة، أبدع في القصص الشعري والحوار الغزلي.' },
+            { name: 'جميل بثينة', tag: 'الغزل العذري', desc: 'إمام العذريين، اتسم شعره بالصدق والوفاء والحرمان النبيل في حبه لبثينة.' },
+            { name: 'مجنون ليلى', tag: 'الغزل العذري', desc: 'قيس بن الملوح، رمز الحب الصادق في التراث العربي، ذابت قصائده في الشوق والوجد.' },
+            { name: 'ذو الرمة', tag: 'وصف البادية', desc: 'غیلان بن عقبة، آخر شعراء البادية الكبار الذين برعوا في وصف الصحراء ومشاهدها.' }
+        ];
+
+        const abbasidData = [
+            { name: 'أبو تمام', tag: 'مدرسة البديع', desc: 'أحد أبرز المجددين، اهتم بعمق المعاني والمحسنات البديعية، واشتهر بقصيدة فتح عمورية.' },
+            { name: 'البحتري', tag: 'موسيقى الشعر', desc: 'تلميذ أبي تمام، عُرف بـ «سلاسل الذهب» لعذوبة ألفاظه وجمال موسيقاه وبديع وصفه.' },
+            { name: 'المتنبي', tag: 'مالئ الدنيا', desc: 'أبو الطيب المتنبي، أعظم شعراء العربية حكمةً وفخراً وطموحاً، جرت أبياته مجرى الأمثال.' },
+            { name: 'أبو العلاء المعري', tag: 'شاعر الفلاسفة', desc: 'رهين المحبسين، امتاز بعمق الفلسفة ونقد المجتمع وبراعة اللغة في «اللزوميات».' },
+            { name: 'أبو نواس', tag: 'التجديد', desc: 'قاد ثورة التجديد على تقاليد القصيدة الجاهلية وبرز بذكائه اللغوي وخمرياته.' },
+            { name: 'ابن الرومي', tag: 'التصوير الدقيق', desc: 'عبقري الوصف والاستقصاء، يرسم المشاهد والأشخاص بكلماته كأنه رسام بارع.' },
+            { name: 'العباس بن الأحنف', tag: 'الغزل الرقيق', desc: 'كرّس شعره كله للغزل العف والعتاب اللطيف، وكان رقيق الحاشية.' },
+            { name: 'أبو فراس الحمداني', tag: 'الفروسية والرثاء', desc: 'الأمير الشاعر، خُلّد اسمه في «الروميات» التي نظمها في الأسر بحنين وفخر.' }
+        ];
+
+        const nabatiData = [
+            { name: 'راشد الخلاوي', tag: 'الحكمة والفلك', desc: 'أحد أقدم وأشهر شعراء النبط، عُرف بحكمته البالغة وخبرته في النجوم والفلك والمواسم.' },
+            { name: 'محسن الهزاني', tag: 'الغزل والاستسقاء', desc: 'شاعر الحريق الشهير، تميز بغزله الرقيق وبراعته في أوزان السامري وقصيدته في الاستسقاء.' },
+            { name: 'محمد العبد الله القاضي', tag: 'وصف القهوة', desc: 'أحد فحول الشعر النبطي في نجد، اشتهرت قصيدته الخالدة في وصف القهوة العربية وحكمته.' },
+            { name: 'عبد الله العلي الرشيد', tag: 'الفخر والحماسة', desc: 'مؤسس إمارة آل رشيد وشاعر فحل، اتسم شعره بالقوة والفخر والشجاعة.' },
+            { name: 'نمر بن عدوان', tag: 'الرثاء والوفاء', desc: 'فارس وشاعر البلقاء، خُلدت قصائده المؤثرة في رثاء زوجته «وضحا».' },
+            { name: 'خلف بن هذال', tag: 'الحماسة والوطنية', desc: 'شاعر الوطن في العصر الحديث، عُرف بجزالة شعره الحماسي وقصائده الوطنية المؤثرة.' },
+            { name: 'الأمير خالد الفيصل', tag: 'الحداثة والجمال', desc: '«دايم السيف»، مزج بين أصالة الشعر النبطي والعمق الفكري والجمال الصوري المعاصر.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'من هو مؤسس علم العروض الذي وضع 15 بحراً للشعر العربي؟', options: ['الأخفش الأوسط', 'الخليل بن أحمد الفراهيدي', 'المتنبي', 'امرؤ القيس'], ans: 1 },
+            { q: 'أي بحر شعري استدركه الأخفش الأوسط ليصبح المجموع 16 بحراً؟', options: ['الطويل', 'الكامل', 'المتدارك (الخبب)', 'البسيط'], ans: 2 },
+            { q: 'من هو صاحب المعلقة التي مطلعها: "هَلْ غَادَرَ الشُّعَرَاءُ مِنْ مُتَرَدِّمِ"؟', options: ['عنترة بن شداد', 'طرفة بن العبد', 'لبيد بن ربيعة', 'زهير بن أبي سلمى'], ans: 0 },
+            { q: 'ما هو الفن الشعري الذي اشتهر به جرير والفرزدق والأخطل في العصر الأموي؟', options: ['الموشحات', 'الشعر الحر', 'النقائض', 'الحداء'], ans: 2 },
+            { q: 'أيٌّ من التالي يُعد من أشهر بحور وألحان الشعر النبطي؟', options: ['المسحوب والهجيني', 'المديد والمنسرح', 'المجتث والمقتضب', 'المضارع فقط'], ans: 0 }
+        ];
+
+        // ==========================================
+        // 2. دوال العرض والتفاعل
+        // ==========================================
+
+        // الخط الزمني
+        const timelineTabs = document.getElementById('timelineTabs');
+        const timelineContent = document.getElementById('timelineContent');
+
+        function renderTimeline(activeId = 'jahili') {
+            timelineTabs.innerHTML = '';
+            timelineData.forEach(item => {
+                const isActive = item.id === activeId;
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${isActive ? 'bg-gold-600 text-white shadow-md' : 'bg-parchment-200 dark:bg-parchment-800/60 hover:bg-gold-500/20'}`;
+                btn.textContent = item.title;
+                btn.onclick = () => renderTimeline(item.id);
+                timelineTabs.appendChild(btn);
+
+                if (isActive) {
+                    timelineContent.innerHTML = `
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold mb-2">${item.period}</span>
+                        <h4 class="font-amiri text-2xl font-bold mb-2 text-parchment-950 dark:text-parchment-50">${item.title}</h4>
+                        <p class="text-sm sm:text-base leading-relaxed text-parchment-800 dark:text-parchment-200">${item.desc}</p>
+                    `;
+                }
+            });
+        }
+
+        // عرض البحور الـ 16
+        const buhurGrid = document.getElementById('buhurGrid');
+        function renderBuhur(filter = 'all') {
+            buhurGrid.innerHTML = '';
+            const filtered = buhurData.filter(b => {
+                if (filter === 'all') return true;
+                if (filter === 'الأخفش') return b.founder === 'الأخفش';
+                return b.type === filter;
+            });
+
+            filtered.forEach(bahr => {
+                const card = document.createElement('div');
+                card.className = 'searchable-card cursor-pointer bg-parchment-100/80 dark:bg-[#1e1811] p-5 rounded-2xl arabesque-border hover:-translate-y-1 hover:border-gold-500 transition group';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-amiri text-2xl font-bold text-parchment-950 dark:text-gold-300 group-hover:text-gold-600 transition">بحر ${bahr.name}</h3>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${bahr.founder === 'الأخفش' ? 'bg-amber-500/20 text-amber-700 dark:text-amber-400' : 'bg-gold-500/15 text-gold-600 dark:text-gold-400'}">${bahr.founder === 'الأخفش' ? 'الأخفش' : bahr.type}</span>
+                    </div>
+                    <p class="text-xs text-parchment-800 dark:text-parchment-300 line-clamp-2 leading-relaxed">${bahr.mood}</p>
+                    <p class="mt-3 text-xs font-bold text-gold-600 dark:text-gold-400">عرض التفعيلات والمفتاح ←</p>
+                `;
+                card.onclick = () => openModal(`
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold mb-2">${bahr.type} • ${bahr.founder}</span>
+                    <h3 class="font-amiri text-3xl font-bold text-parchment-950 dark:text-gold-300 mb-4">بحر ${bahr.name}</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-parchment-100 dark:bg-parchment-900/50 border border-gold-500/20">
+                            <p class="text-xs font-bold text-gold-600 dark:text-gold-400 mb-1">التفعيلات العروضية:</p>
+                            <p class="font-poetry text-lg sm:text-xl font-bold text-parchment-900 dark:text-parchment-100">${bahr.tafaiel}</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-parchment-100 dark:bg-parchment-900/50 border border-gold-500/20">
+                            <p class="text-xs font-bold text-gold-600 dark:text-gold-400 mb-1">مفتاح البحر (لصفي الدين الحلي):</p>
+                            <p class="font-poetry text-lg sm:text-xl text-parchment-900 dark:text-parchment-100">${bahr.key}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gold-600 dark:text-gold-400 mb-1">الطابع الموسيقي:</p>
+                            <p class="text-sm text-parchment-800 dark:text-parchment-200 leading-relaxed">${bahr.mood}</p>
+                        </div>
+                    </div>
+                `);
+                buhurGrid.appendChild(card);
+            });
+        }
+
+        // أزرار تصفية البحور
+        document.querySelectorAll('.bahr-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.bahr-filter').forEach(b => {
+                    b.classList.remove('bg-gold-600', 'text-white', 'shadow');
+                    b.classList.add('bg-parchment-200', 'dark:bg-parchment-800/60');
+                });
+                btn.classList.add('bg-gold-600', 'text-white', 'shadow');
+                btn.classList.remove('bg-parchment-200', 'dark:bg-parchment-800/60');
+                renderBuhur(btn.dataset.filter);
+            });
+        });
+
+        // عرض المعلقات السبع
+        const muallaqatGrid = document.getElementById('muallaqatGrid');
+        muallaqatData.forEach(m => {
+            const card = document.createElement('div');
+            card.className = 'searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-6 rounded-2xl arabesque-border flex flex-col justify-between hover:-translate-y-1 transition';
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center font-amiri font-bold">${m.num}</span>
+                        <span class="text-xs font-bold text-parchment-800/70 dark:text-parchment-300/70">معلقة جاهلية</span>
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-parchment-950 dark:text-gold-300 mb-3">${m.poet}</h3>
+                    <p class="font-poetry text-lg text-parchment-900 dark:text-parchment-100 bg-white/60 dark:bg-parchment-950/50 p-3 rounded-xl border border-gold-500/15 mb-4">«${m.verse}»</p>
+                </div>
+                <button class="w-full py-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-600 hover:text-white text-gold-700 dark:text-gold-300 text-sm font-bold transition">عرض التفاصيل ونبذة الشاعر</button>
+            `;
+            card.querySelector('button').onclick = () => openModal(`
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold mb-2">المعلقة رقم ${m.num}</span>
+                <h3 class="font-amiri text-3xl font-bold text-parchment-950 dark:text-gold-300 mb-4">${m.poet}</h3>
+                <div class="p-4 rounded-xl bg-parchment-100 dark:bg-parchment-900/50 border border-gold-500/20 mb-4 text-center">
+                    <p class="text-xs font-bold text-gold-600 dark:text-gold-400 mb-1">مطلع المعلقة</p>
+                    <p class="font-poetry text-xl sm:text-2xl font-bold text-parchment-900 dark:text-parchment-100">${m.verse}</p>
+                </div>
+                <div class="space-y-3 text-sm leading-relaxed text-parchment-800 dark:text-parchment-200">
+                    <p><strong>نبذة عن الشاعر:</strong> ${m.bio}</p>
+                    <p><strong>موضوعها الرئيسي:</strong> ${m.topic}</p>
+                </div>
+            `);
+            muallaqatGrid.appendChild(card);
+        });
+
+        // دالة عامة لعرض بطاقات الشعراء (الأموي، العباسي، النبطي)
+        function renderPoetsGrid(containerId, list) {
+            const container = document.getElementById(containerId);
+            list.forEach(poet => {
+                const card = document.createElement('div');
+                card.className = 'searchable-card bg-parchment-100/80 dark:bg-[#1e1811] p-5 rounded-2xl arabesque-border hover:-translate-y-1 transition';
+                card.innerHTML = `
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-[11px] font-bold mb-2">${poet.tag}</span>
+                    <h3 class="font-amiri text-2xl font-bold text-parchment-950 dark:text-gold-300 mb-2">${poet.name}</h3>
+                    <p class="text-xs sm:text-sm text-parchment-800 dark:text-parchment-200 leading-relaxed">${poet.desc}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        renderPoetsGrid('umayyadGrid', umayyadData);
+        renderPoetsGrid('abbasidGrid', abbasidData);
+        renderPoetsGrid('nabatiGrid', nabatiData);
+
+        // ==========================================
+        // 3. النافذة المنبثقة (Modal)
+        // ==========================================
+        const modal = document.getElementById('detailModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openModal(html) {
+            modalBody.innerHTML = html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        closeModalBtn.onclick = closeModal;
+        modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+        // ==========================================
+        // 4. شريط البحث الفوري (Live Search)
+        // ==========================================
+        const globalSearch = document.getElementById('globalSearch');
+        const searchStatus = document.getElementById('searchStatus');
+
+        globalSearch.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.searchable-card');
+            let matchCount = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (!query || text.includes(query)) {
+                    card.classList.remove('hidden');
+                    matchCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (query) {
+                searchStatus.classList.remove('hidden');
+                searchStatus.textContent = matchCount > 0 ? `تم العثور على ${matchCount} نتيجة مطابقة لـ «${query}»` : `لم يتم العثور على نتائج لـ «${query}»`;
+            } else {
+                searchStatus.classList.add('hidden');
+            }
+        });
+
+        // ==========================================
+        // 5. الاختبار التفاعلي (Quiz)
+        // ==========================================
+        const quizContainer = document.getElementById('quizContainer');
+        const quizResult = document.getElementById('quizResult');
+        let currentQ = 0;
+        let score = 0;
+
+        function renderQuizQuestion() {
+            quizResult.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            const item = quizQuestions[currentQ];
+            quizContainer.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="flex items-center justify-between text-xs font-bold text-gold-600 dark:text-gold-400 mb-3">
+                        <span>السؤال ${currentQ + 1} من ${quizQuestions.length}</span>
+                        <span>النقاط: ${score}</span>
+                    </div>
+                    <h3 class="font-amiri text-xl sm:text-2xl font-bold mb-5 text-parchment-950 dark:text-parchment-100">${item.q}</h3>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        ${item.options.map((opt, idx) => `
+                            <button onclick="answerQuiz(${idx})" class="text-right p-4 rounded-xl bg-white/80 dark:bg-parchment-950/60 border border-gold-500/25 hover:border-gold-500 hover:bg-gold-500/10 text-sm font-semibold transition">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.answerQuiz = function(selectedIdx) {
+            if (selectedIdx === quizQuestions[currentQ].ans) score++;
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                quizContainer.classList.add('hidden');
+                quizResult.classList.remove('hidden');
+                const msg = score === 5 ? 'ممتاز! أنت بحرٌ في الأدب والشعر العربي!' : score >= 3 ? 'أحسنت! لديك ثقافة شعرية رائعة.' : 'محاولة طيبة! تصفح الموسوعة واعد المحاولة.';
+                quizResult.innerHTML = `
+                    <div class="w-16 h-16 rounded-full bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center font-amiri text-3xl font-bold mx-auto mb-4">${score}/5</div>
+                    <h3 class="font-amiri text-3xl font-bold mb-2 text-parchment-950 dark:text-gold-300">${msg}</h3>
+                    <p class="text-sm text-parchment-800 dark:text-parchment-300 mb-6">لقد أجبت إجابة صحيحة على ${score} من أصل ${quizQuestions.length} أسئلة.</p>
+                    <button onclick="restartQuiz()" class="px-6 py-2.5 rounded-xl bg-gold-600 text-white font-bold shadow hover:bg-gold-500 transition">إعادة الاختبار</button>
+                `;
+            }
+        };
+
+        window.restartQuiz = function() {
+            currentQ = 0;
+            score = 0;
+            renderQuizQuestion();
+        };
+
+        // ==========================================
+        // 6. الوضع الليلي، قائمة الهاتف، زر الصعود للأعلى
+        // ==========================================
+        const themeToggle = document.getElementById('themeToggle');
+        const moonIcon = document.getElementById('moonIcon');
+        const sunIcon = document.getElementById('sunIcon');
+
+        themeToggle.onclick = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            moonIcon.classList.toggle('hidden', isDark);
+            sunIcon.classList.toggle('hidden', !isDark);
+        };
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+        mobileMenu.querySelectorAll('a').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // التشغيل الابتدائي
+        renderTimeline();
+        renderBuhur();
+        renderQuizQuestion();
+    </script>
+</body>
+</html>
